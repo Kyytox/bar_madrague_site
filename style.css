@@ -5,6 +5,7 @@
   --blue: #313439;
   --blue-deep: #373b43;
   --blue-text: #c2cbe1;
+  --blue-text-alt: #12368f;
   --paper: #ebe7da;
   --muted: #a9adb8; /* gris texte secondaire */
   --ink: #070b14; /* texte sur fond clair */
@@ -101,7 +102,7 @@ img {
   margin-bottom: 36px;
 }
 .section-head p {
-  max-width: 360px;
+  max-width: 390px;
   color: var(--muted);
 }
 
@@ -501,6 +502,12 @@ img {
 }
 
 /* ========== ARTISTES ========== */
+
+#section-artists {
+  padding-top: 30px;
+  padding-bottom: 90px;
+}
+
 .artists {
   display: flex;
   flex-wrap: wrap;
@@ -510,13 +517,17 @@ img {
 }
 .artists a {
   font-family: var(--font-title);
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-size: clamp(1.6rem, 3.5vw, 2rem);
   text-transform: uppercase;
   line-height: 1;
 }
 .artists-cta {
   margin-top: 36px;
   max-width: 620px;
+}
+
+.artists-cta a {
+  color: var(--blue-text-alt);
 }
 
 /* ========== ÉQUIPE + CARTE ========== */
