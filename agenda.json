@@ -1,6 +1,10 @@
 {
-  "_comment": "Agenda du bar affiché sous forme de calendrier (7 jours par ligne). Liste ici TOUS les jours à afficher, même vides (\"events\": []). Chaque événement : title, desc (optionnel), time, type (\"event\" = plein, \"open\" = contour, ex. ouverture régulière Mar/Jeu/Sam).",
   "days": [
+    { "date": "2026-12-14", "events": [] },
+    { "date": "2026-12-15", "events": [] },
+    { "date": "2026-12-16", "events": [] },
+    { "date": "2026-12-17", "events": [] },
+    { "date": "2026-12-18", "events": [] },
     {
       "date": "2026-12-19",
       "events": [
@@ -33,7 +37,6 @@
           "type": "event"
         }
       ]
-    },
-    { "date": "2027-01-01", "events": [] }
+    }
   ]
 }

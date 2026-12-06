@@ -284,39 +284,6 @@
         <div class="container section">
           <h2>Prochains événements</h2>
           <div id="calendar" class="calendar" aria-live="polite"></div>
-          <p class="calendar-legend">
-            <span class="legend-chip legend-event" aria-hidden="true"></span>
-            Événement
-            <span class="legend-chip legend-open" aria-hidden="true"></span>
-            Ouverture du bar
-          </p>
-          <noscript>
-            <ul class="events">
-              <li class="event">
-                <time class="event-date" datetime="2026-12-19">
-                  <span class="day">19</span>
-                  <span class="month">Déc</span>
-                </time>
-                <div class="event-body">
-                  <h3>Open Platine</h3>
-                  <p>Vinyles · USB · CD · Cassettes</p>
-                </div>
-                <p class="event-time">19h - 22h</p>
-              </li>
-
-              <li class="event">
-                <time class="event-date" datetime="2026-12-31">
-                  <span class="day">31</span>
-                  <span class="month">Déc</span>
-                </time>
-                <div class="event-body">
-                  <h3>Reggae/Dub &amp; More</h3>
-                  <p>Session reggae &amp; dub</p>
-                </div>
-                <p class="event-time">19h - 01h</p>
-              </li>
-            </ul>
-          </noscript>
         </div>
       </section>
 
@@ -592,10 +559,6 @@
             if (info.month !== prevMonth || info.year !== prevYear) {
               const m = document.createElement("span");
               m.className = "cal-month";
-              m.textContent =
-                MONTHS[info.month] +
-                (info.year !== prevYear ? " " + String(info.year).slice(2) : "");
-              head.appendChild(m);
             }
             prevMonth = info.month;
             prevYear = info.year;
