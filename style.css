@@ -105,6 +105,11 @@ img {
   max-width: 390px;
   color: var(--muted);
 }
+.lieu-intro {
+  max-width: 640px;
+  margin-top: -16px;
+  margin-bottom: 36px;
+}
 
 /* ========== BOUTONS ========== */
 .btn {
