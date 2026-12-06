@@ -691,6 +691,44 @@
 
           wrap.appendChild(grid);
           container.appendChild(wrap);
+
+          const bar = document.createElement("div");
+          bar.className = "cal-scrollbar";
+          bar.setAttribute("aria-hidden", "true");
+          const thumb = document.createElement("div");
+          thumb.className = "cal-scrollbar-thumb";
+          bar.appendChild(thumb);
+          container.appendChild(bar);
+
+          function updateBar() {
+            const max = wrap.scrollWidth - wrap.clientWidth;
+            if (max > 0) {
+              bar.classList.add("visible");
+              thumb.style.width = (wrap.clientWidth / wrap.scrollWidth) * 100 + "%";
+              thumb.style.left = (wrap.scrollLeft / wrap.scrollWidth) * 100 + "%";
+            } else {
+              bar.classList.remove("visible");
+            }
+          }
+          wrap.addEventListener("scroll", updateBar);
+          window.addEventListener("resize", updateBar);
+          updateBar();
+
+          let dragX = null;
+          thumb.addEventListener("pointerdown", (e) => {
+            dragX = e.clientX;
+            thumb.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          thumb.addEventListener("pointermove", (e) => {
+            if (dragX === null) return;
+            wrap.scrollLeft +=
+              ((e.clientX - dragX) / bar.clientWidth) * wrap.scrollWidth;
+            dragX = e.clientX;
+          });
+          thumb.addEventListener("pointerup", () => {
+            dragX = null;
+          });
         }
 
         fetch("./agenda.json")

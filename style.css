@@ -384,6 +384,34 @@ img {
 /* ========== CALENDRIER (agenda piloté par agenda.json) ========== */
 .calendar-scroll {
   overflow-x: auto;
+  scrollbar-width: none;
+}
+.calendar-scroll::-webkit-scrollbar {
+  display: none;
+}
+.cal-scrollbar {
+  display: none;
+  position: relative;
+  height: 16px;
+  margin-top: 12px;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+}
+.cal-scrollbar.visible {
+  display: block;
+}
+.cal-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  min-width: 48px;
+  background: var(--ink);
+  cursor: grab;
+  touch-action: none;
+}
+.cal-scrollbar-thumb:active {
+  cursor: grabbing;
 }
 .calendar-grid {
   display: grid;
