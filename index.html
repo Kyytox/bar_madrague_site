@@ -194,7 +194,7 @@
       <nav class="nav" aria-label="Navigation principale">
         <a href="#lieu">/Lieu</a>
         <a href="#agenda">/Agenda</a>
-        <a href="#artistes">/Artistes</a>
+        <a href="#section-artists">/Artistes</a>
         <a href="#equipe">/Équipe</a>
         <a href="#archives">/Archives</a>
         <a href="#infos">/Infos</a>
@@ -245,13 +245,13 @@
           <h2>Le lieu</h2>
           <p>Un lieu chill avec de la bass</p>
         </div>
-        <p class="lieu-intro">
-          La Madrague est un bar à Voiron, au 33 avenue Jean Jaurès (38500), à
-          proximité de Grenoble et de Beaucroissant : bar d'écoute et bar
-          concert avec soirées sound system, vinyles et open platine — sans
-          restauration. Ouvert mardi, jeudi et samedi de 19h à 23h à partir de
-          janvier (le 31 décembre jusqu'à 1h du matin).
-        </p>
+        <!-- <p class="lieu-intro"> -->
+        <!--   La Madrague est un bar à Voiron, au 33 avenue Jean Jaurès (38500), à -->
+        <!--   proximité de Grenoble et de Beaucroissant : bar d'écoute et bar -->
+        <!--   concert avec soirées sound system, vinyles et open platine — sans -->
+        <!--   restauration. Ouvert mardi, jeudi et samedi de 19h à 23h à partir de -->
+        <!--   janvier (le 31 décembre jusqu'à 1h du matin). -->
+        <!-- </p> -->
         <div class="gallery">
           <figure class="tall">
             <img
@@ -727,8 +727,10 @@
             const max = wrap.scrollWidth - wrap.clientWidth;
             if (max > 0) {
               bar.classList.add("visible");
-              thumb.style.width = (wrap.clientWidth / wrap.scrollWidth) * 100 + "%";
-              thumb.style.left = (wrap.scrollLeft / wrap.scrollWidth) * 100 + "%";
+              thumb.style.width =
+                (wrap.clientWidth / wrap.scrollWidth) * 100 + "%";
+              thumb.style.left =
+                (wrap.scrollLeft / wrap.scrollWidth) * 100 + "%";
             } else {
               bar.classList.remove("visible");
             }
