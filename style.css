@@ -380,6 +380,123 @@ img {
   color: var(--paper);
 }
 
+/* ========== CALENDRIER (agenda piloté par agenda.json) ========== */
+.calendar-scroll {
+  overflow-x: auto;
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  min-width: 720px;
+  border-top: 3px solid var(--ink);
+  border-left: 3px solid var(--ink);
+}
+.cal-head {
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 10px 0;
+  border-right: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+.cal-cell {
+  min-height: 170px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-right: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+.cal-day {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-title);
+  line-height: 1;
+}
+.cal-num {
+  font-size: 1.9rem;
+  padding: 2px 8px;
+}
+.cal-day.today .cal-num {
+  background: var(--blue);
+  color: var(--paper);
+}
+.cal-month {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.cal-closed {
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.cal-event {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cal-event.open {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+.cal-event-title {
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.cal-event-desc {
+  font-size: 0.72rem;
+  color: var(--blue-text);
+}
+.cal-event.open .cal-event-desc {
+  color: var(--ink);
+  opacity: 0.75;
+}
+.cal-event-time {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--blue-text);
+}
+.cal-event.open .cal-event-time {
+  color: var(--ink);
+}
+.calendar-error {
+  font-weight: 700;
+}
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+.legend-chip {
+  display: inline-block;
+  width: 26px;
+  height: 16px;
+  margin-left: 14px;
+}
+.legend-chip:first-child {
+  margin-left: 0;
+}
+.legend-event {
+  background: var(--ink);
+}
+.legend-open {
+  border: 2px solid var(--ink);
+}
+
 /* ========== ÉQUIPE + CARTE ========== */
 .team-map {
   display: flex;

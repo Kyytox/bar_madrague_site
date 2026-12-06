@@ -283,31 +283,40 @@
       <section id="agenda" class="band">
         <div class="container section">
           <h2>Prochains événements</h2>
-          <ul class="events">
-            <li class="event">
-              <time class="event-date" datetime="2026-12-19">
-                <span class="day">19</span>
-                <span class="month">Déc</span>
-              </time>
-              <div class="event-body">
-                <h3>Open Platine</h3>
-                <p>Vinyles · USB · CD · Cassettes</p>
-              </div>
-              <p class="event-time">19h - 22h</p>
-            </li>
+          <div id="calendar" class="calendar" aria-live="polite"></div>
+          <p class="calendar-legend">
+            <span class="legend-chip legend-event" aria-hidden="true"></span>
+            Événement
+            <span class="legend-chip legend-open" aria-hidden="true"></span>
+            Ouverture du bar
+          </p>
+          <noscript>
+            <ul class="events">
+              <li class="event">
+                <time class="event-date" datetime="2026-12-19">
+                  <span class="day">19</span>
+                  <span class="month">Déc</span>
+                </time>
+                <div class="event-body">
+                  <h3>Open Platine</h3>
+                  <p>Vinyles · USB · CD · Cassettes</p>
+                </div>
+                <p class="event-time">19h - 22h</p>
+              </li>
 
-            <li class="event">
-              <time class="event-date" datetime="2026-12-31">
-                <span class="day">31</span>
-                <span class="month">Déc</span>
-              </time>
-              <div class="event-body">
-                <h3>Reggae/Dub &amp; More</h3>
-                <p>Session reggae &amp; dub</p>
-              </div>
-              <p class="event-time">19h - 01h</p>
-            </li>
-          </ul>
+              <li class="event">
+                <time class="event-date" datetime="2026-12-31">
+                  <span class="day">31</span>
+                  <span class="month">Déc</span>
+                </time>
+                <div class="event-body">
+                  <h3>Reggae/Dub &amp; More</h3>
+                  <p>Session reggae &amp; dub</p>
+                </div>
+                <p class="event-time">19h - 01h</p>
+              </li>
+            </ul>
+          </noscript>
         </div>
       </section>
 
@@ -517,6 +526,129 @@
     <a href="#menu" class="back-to-top" aria-label="Retour en haut de la page"
       >↑</a
     >
+
+    <script>
+      (function () {
+        const container = document.getElementById("calendar");
+        if (!container) return;
+
+        const WEEKDAYS = ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"];
+        const MONTHS = [
+          "janv.", "févr.", "mars", "avr.", "mai", "juin",
+          "juil.", "août", "sept.", "oct.", "nov.", "déc.",
+        ];
+        const pad = (n) => String(n).padStart(2, "0");
+        const now = new Date();
+        const todayStr =
+          now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+
+        function dayInfo(dateStr) {
+          const d = new Date(dateStr + "T12:00:00");
+          return {
+            num: d.getDate(),
+            weekday: (d.getDay() + 6) % 7,
+            month: d.getMonth(),
+            year: d.getFullYear(),
+          };
+        }
+
+        function render(data) {
+          const days = data && Array.isArray(data.days) ? data.days : [];
+          if (!days.length) {
+            container.innerHTML =
+              '<p class="calendar-error">Aucun jour à afficher pour le moment.</p>';
+            return;
+          }
+          const wrap = document.createElement("div");
+          wrap.className = "calendar-scroll";
+          const grid = document.createElement("div");
+          grid.className = "calendar-grid";
+          grid.setAttribute("role", "grid");
+
+          const start = dayInfo(days[0].date).weekday;
+          for (let i = 0; i < 7; i++) {
+            const h = document.createElement("div");
+            h.className = "cal-head";
+            h.setAttribute("role", "columnheader");
+            h.textContent = WEEKDAYS[(start + i) % 7];
+            grid.appendChild(h);
+          }
+
+          let prevMonth = null;
+          let prevYear = null;
+          days.forEach((entry) => {
+            const info = dayInfo(entry.date);
+            const cell = document.createElement("div");
+            cell.className = "cal-cell";
+            cell.setAttribute("role", "gridcell");
+
+            const head = document.createElement("div");
+            head.className =
+              "cal-day" + (entry.date === todayStr ? " today" : "");
+            const num = document.createElement("span");
+            num.className = "cal-num";
+            num.textContent = info.num;
+            head.appendChild(num);
+            if (info.month !== prevMonth || info.year !== prevYear) {
+              const m = document.createElement("span");
+              m.className = "cal-month";
+              m.textContent =
+                MONTHS[info.month] +
+                (info.year !== prevYear ? " " + String(info.year).slice(2) : "");
+              head.appendChild(m);
+            }
+            prevMonth = info.month;
+            prevYear = info.year;
+            cell.appendChild(head);
+
+            const events = Array.isArray(entry.events) ? entry.events : [];
+            if (!events.length) {
+              const closed = document.createElement("span");
+              closed.className = "cal-closed";
+              closed.textContent = "fermé";
+              cell.appendChild(closed);
+            }
+            events.forEach((ev) => {
+              const box = document.createElement("div");
+              box.className =
+                "cal-event" + (ev.type === "open" ? " open" : "");
+              const t = document.createElement("span");
+              t.className = "cal-event-title";
+              t.textContent = ev.title || "";
+              box.appendChild(t);
+              if (ev.desc) {
+                const d = document.createElement("span");
+                d.className = "cal-event-desc";
+                d.textContent = ev.desc;
+                box.appendChild(d);
+              }
+              if (ev.time) {
+                const tm = document.createElement("span");
+                tm.className = "cal-event-time";
+                tm.textContent = ev.time;
+                box.appendChild(tm);
+              }
+              cell.appendChild(box);
+            });
+            grid.appendChild(cell);
+          });
+
+          wrap.appendChild(grid);
+          container.appendChild(wrap);
+        }
+
+        fetch("./agenda.json")
+          .then((r) => {
+            if (!r.ok) throw new Error(r.status);
+            return r.json();
+          })
+          .then(render)
+          .catch(() => {
+            container.innerHTML =
+              '<p class="calendar-error">Agenda indisponible pour le moment.</p>';
+          });
+      })();
+    </script>
 
     <script>
       const backToTop = document.querySelector(".back-to-top");

@@ -1,0 +1,39 @@
+{
+  "_comment": "Agenda du bar affiché sous forme de calendrier (7 jours par ligne). Liste ici TOUS les jours à afficher, même vides (\"events\": []). Chaque événement : title, desc (optionnel), time, type (\"event\" = plein, \"open\" = contour, ex. ouverture régulière Mar/Jeu/Sam).",
+  "days": [
+    {
+      "date": "2026-12-19",
+      "events": [
+        {
+          "title": "Open Platine",
+          "desc": "Vinyles · USB · CD · Cassettes",
+          "time": "19h - 22h",
+          "type": "event"
+        }
+      ]
+    },
+    { "date": "2026-12-20", "events": [] },
+    { "date": "2026-12-21", "events": [] },
+    { "date": "2026-12-22", "events": [] },
+    { "date": "2026-12-23", "events": [] },
+    { "date": "2026-12-24", "events": [] },
+    { "date": "2026-12-25", "events": [] },
+    { "date": "2026-12-26", "events": [] },
+    { "date": "2026-12-27", "events": [] },
+    { "date": "2026-12-28", "events": [] },
+    { "date": "2026-12-29", "events": [] },
+    { "date": "2026-12-30", "events": [] },
+    {
+      "date": "2026-12-31",
+      "events": [
+        {
+          "title": "Reggae/Dub & More",
+          "desc": "Session reggae & dub",
+          "time": "19h - 01h",
+          "type": "event"
+        }
+      ]
+    },
+    { "date": "2027-01-01", "events": [] }
+  ]
+}
