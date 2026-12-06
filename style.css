@@ -500,6 +500,25 @@ img {
   border: 2px solid var(--ink);
 }
 
+/* ========== ARTISTES ========== */
+.artists {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+  margin: 0;
+  padding: 0;
+}
+.artists a {
+  font-family: var(--font-title);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  text-transform: uppercase;
+  line-height: 1;
+}
+.artists-cta {
+  margin-top: 36px;
+  max-width: 620px;
+}
+
 /* ========== ÉQUIPE + CARTE ========== */
 .team-map {
   display: flex;
